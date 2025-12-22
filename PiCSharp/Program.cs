@@ -18,7 +18,7 @@
 using System.Diagnostics;
 using System.Globalization;
 
-namespace Pie;
+namespace PiCSharp;
 
 internal class Program
 {
@@ -27,12 +27,11 @@ internal class Program
     static void Main(string[] args)
     {
         Stopwatch stopWatch = new Stopwatch();
+        stopWatch.Start();
 
         const int N = int.MaxValue;
         double tempPi = 0.0f;
         long i;
-
-        stopWatch.Start();
 
         for (i = 0; i < N; i++)
         {
@@ -48,7 +47,7 @@ internal class Program
         CultureInfo ci = new CultureInfo("en-au");
         Console.WriteLine("Executed {0} iteration in {1} ms", N.ToString("N0", ci), elapsedTime.ToString("N0", ci));
 
-        Console.WriteLine("pi={0}", pi);
+        Console.WriteLine($"pi={pi}");
     }
 }
 

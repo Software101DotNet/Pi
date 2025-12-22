@@ -19,6 +19,9 @@
 // The benchmark build is compiled with the command line
 // g++ -O3 -DNDEBUG -flto -std=c++20 main.cpp -o pie
 
+//       ref 3.141 592 653 589 793 238 462 643
+// calulated 3.141 592 653 589 69
+
 #include <time.h>
 #include <iostream>
 
@@ -28,21 +31,21 @@ int main(int argc, const char * argv[])
 {
 	clock_t start = clock();
 	
-	const int iterations = 2147483647;
+	double iterations = 2147483647;
 	double tempPi = 0.0f;
+	double t=0;
 
-	for (int i = 0; i < iterations; i++)
+	for (double i = 0; i < iterations; i++)
 	{
-		double t = (double)((i + 0.5) / iterations);
+		t = (i + 0.5) / iterations;
 		tempPi += 4.0 / (1.0 + t * t);
 	}
 	
 	double pi = tempPi / iterations;
 	
-	double duration = (double)(clock()-start)/CLOCKS_PER_SEC;
-	cout << "Executed " << iterations << " iterations in " << duration << " seconds" << endl;
-	
-	cout.precision(20);
+	auto duration = static_cast<long long>((1000*(clock()-start))/CLOCKS_PER_SEC ) ;
+	cout.precision(15);
+	cout << "Executed " << iterations << " iterations in " << duration << " milliseconds." << endl;
 	cout << "pi=" << pi << endl;
 	
 	return 0;
