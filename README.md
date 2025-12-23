@@ -1,7 +1,7 @@
 <br />
 <div align="center">
 
-<h3 align="center">Pi</h3>
+<h3 align="center">Calculate Pi</h3>
 
   <p align="center">
 The code implements the calculation of a numerical approximation of π using the Riemann Sum method with the midpoint rule.
@@ -30,7 +30,7 @@ The outline of the algorithm is as follows:
 > 
 This is based on the mathematical identity that the arctangent integral equals π/4, so multiplying by 4 gives π. The more iterations (larger N), the more accurate the approximation. With two billion iterations, the resulting calculation will converge to a value of π that is accurate to 12 decimal places. 
 
-## Building the executable from the source code
+## Building an executable from the source code
 
 On macOS or Windows, open a terminal. Build the C# version using the command line:
 > dotnet build ./PiCSharp/Pi.csproj --configuration Release
