@@ -14,6 +14,11 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+// The benchmark build is compiled with the command line
+// dotnet build ./PiCSharp/Pi.csproj --configuration Release
+
+// ref value = 3.141 592 653 589 793 238 462 643
+// calulated = 3.141 592 653 589 689
 
 using System.Diagnostics;
 using System.Globalization;
@@ -22,8 +27,6 @@ namespace PiCSharp;
 
 internal class Program
 {
-    enum ExitCode : int { Success = 0, CmdLineError = 1, Exception = 2 };
-
     static void Main(string[] args)
     {
         Stopwatch stopWatch = new Stopwatch();
@@ -45,7 +48,7 @@ internal class Program
         float elapsedTime = stopWatch.ElapsedMilliseconds;
 
         CultureInfo ci = new CultureInfo("en-au");
-        Console.WriteLine("Executed {0} iteration in {1} ms", N.ToString("N0", ci), elapsedTime.ToString("N0", ci));
+        Console.WriteLine("Executed {0} iterations in {1} ms", N.ToString("N0", ci), elapsedTime.ToString("N0", ci));
 
         Console.WriteLine($"pi={pi}");
     }

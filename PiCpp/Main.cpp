@@ -17,10 +17,10 @@
 
 
 // The benchmark build is compiled with the command line
-// g++ -O3 -DNDEBUG -flto -std=c++20 main.cpp -o pie
+// g++ -O3 -DNDEBUG -flto -std=c++20 ./PiCpp/main.cpp -o Pi
 
-//       ref 3.141 592 653 589 793 238 462 643
-// calulated 3.141 592 653 589 69
+// ref value = 3.141 592 653 589 793 238 462 643
+// calulated = 3.141 592 653 589 689
 
 #include <time.h>
 #include <iostream>
@@ -44,7 +44,7 @@ int main(int argc, const char * argv[])
 	double pi = tempPi / iterations;
 	
 	auto duration = static_cast<long long>((1000*(clock()-start))/CLOCKS_PER_SEC ) ;
-	cout.precision(15);
+	cout.precision(16);
 	cout << "Executed " << iterations << " iterations in " << duration << " milliseconds." << endl;
 	cout << "pi=" << pi << endl;
 	
